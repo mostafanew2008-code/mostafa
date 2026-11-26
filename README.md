@@ -1,1 +1,590 @@
-# mostafa
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mostafa Portfolio</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#e60023',
+            brandDarkRed: '#880015',
+            darkBg: '#0a0507',
+          },
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts: Tajawal & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #0d0608;
+      color: #fce8eb;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Red Cinematic Background Glows */
+    .bg-gradient-vibe {
+      background: radial-gradient(circle at 50% 30%, #4a000b 0%, #170306 50%, #080204 100%);
+    }
+
+    /* ستايل كلمة MOSTAFA الفخمة بدون أي إطار أو كفر */
+    .giant-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, rgba(255, 230, 235, 0.95) 0%, rgba(200, 140, 150, 0.4) 60%, rgba(136, 0, 21, 0.2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      filter: drop-shadow(0 4px 15px rgba(0,0,0,0.8));
+    }
+
+    /* Marquee Animation */
+    .marquee-container {
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+    }
+
+    .marquee-content {
+      display: flex;
+      gap: 2rem;
+      animation: marquee 25s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Glass Panels & Buttons */
+    .glass-nav {
+      background: rgba(25, 8, 12, 0.65);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-modal {
+      background: rgba(18, 5, 8, 0.92);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(230, 0, 35, 0.3);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #e60023 0%, #990017 100%);
+      box-shadow: 0 10px 25px -5px rgba(230, 0, 35, 0.4);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-red:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px -5px rgba(230, 0, 35, 0.6);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0608;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #880015;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-gradient-vibe flex flex-col justify-between relative selection:bg-brandRed selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="fixed top-4 inset-x-0 z-40 flex justify-center px-4">
+    <nav class="glass-nav rounded-full px-6 py-3 flex items-center justify-between w-full max-w-5xl shadow-2xl">
+      
+      <!-- Brand Logo / Name (اضغط 3 مرات لفتح لوحة التحكم) -->
+      <a href="#" id="hidden-admin-trigger-logo" class="flex items-center gap-2 text-xl font-black tracking-tight text-white cursor-pointer select-none">
+        <span class="w-8 h-8 rounded-full bg-brandRed flex items-center justify-center text-xs font-serif font-black shadow-lg">M</span>
+        <span id="nav-brand-name">Mostafa</span>
+      </a>
+
+      <!-- Center Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#" class="text-white font-bold hover:text-brandRed transition-colors">الرئيسية</a>
+        <a href="#about" onclick="openContactModal()" class="hover:text-brandRed transition-colors">عنّي</a>
+        <a href="#services" onclick="openContactModal()" class="hover:text-brandRed transition-colors">الخدمات</a>
+        <a href="#contact" onclick="openContactModal()" class="hover:text-brandRed transition-colors">تواصل</a>
+      </div>
+
+      <!-- Right Action -->
+      <div class="text-xs text-brandRed font-bold px-3 py-1 bg-brandRed/10 rounded-full border border-brandRed/20">
+        S A S A
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="relative min-h-screen pt-20 pb-16 flex flex-col items-center justify-center overflow-hidden">
+
+    <!-- Main Container Content -->
+    <div class="relative z-10 w-full max-w-6xl px-4 mx-auto flex flex-col items-center justify-between min-h-[75vh]">
+      
+      <!-- Content Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full my-auto py-6">
+        
+        <!-- Left Side Tagline -->
+        <div class="lg:col-span-4 text-center lg:text-right space-y-4 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brandRed/10 border border-brandRed/30 text-brandRed text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-brandRed animate-ping"></span>
+            <span>متاح للمشاريع الجديدة والعمل الحر</span>
+          </div>
+          
+          <h2 id="hero-tagline" class="text-2xl sm:text-3xl font-black text-white leading-tight">
+            أبني تجارب ويب واستخدام رقمية متكاملة تجعل فكرتك مميزة.
+          </h2>
+
+          <p id="hero-subtext" class="text-sm text-gray-400 leading-relaxed max-w-md mx-auto lg:mx-0">
+            تطوير تطبيقات الويب، أتمتة البوتات، وتصميم الواجهات العصرية بأسلوب فخم وأداء عالي.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+            <!-- زر تواصل معي العريض في الأسفل -->
+            <button onclick="openContactModal()" class="btn-red px-8 py-4 rounded-full font-bold text-base text-white flex items-center justify-center gap-3 w-full sm:w-auto shadow-xl">
+              <span>تواصل معي</span>
+              <i class="fas fa-arrow-left text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Person Cutout / Image -->
+        <div class="lg:col-span-4 flex flex-col items-center justify-center relative order-1 lg:order-2 mt-8 lg:mt-0">
+          <div class="relative w-64 sm:w-80 lg:w-96 h-[380px] sm:h-[450px] lg:h-[500px] flex items-end justify-center cursor-pointer select-none" id="hidden-admin-trigger-img" title="اضغط 3 مرات هنا للتحكم">
+            
+            <!-- Person Image Element -->
+            <img id="person-img" 
+                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                 alt="MOSTAFA" 
+                 class="h-full w-full object-cover object-top filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.9)] transition-all duration-300 rounded-3xl lg:rounded-none">
+
+            <!-- Bottom Gradient Shadow -->
+            <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0d0608] via-[#0d0608]/70 to-transparent pointer-events-none"></div>
+
+            <!-- كلمة MOSTAFA تحت الصورة مباشرة بدون أي إطار أو كفر -->
+            <div class="absolute bottom-2 text-center pointer-events-none">
+              <h1 id="bg-hero-title" class="giant-text uppercase tracking-tighter">
+                MOSTAFA
+              </h1>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Side Quick Links / Specs -->
+        <div class="lg:col-span-4 space-y-4 order-3 text-center lg:text-left">
+          <div class="glass-nav p-5 rounded-2xl space-y-3 border border-white/5 text-right">
+            <div class="flex items-center gap-3 text-brandRed text-sm font-bold">
+              <i class="fas fa-code text-base"></i>
+              <span>تطوير وتصميم المواقع</span>
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              بناء مواقع فائقة السرعة مع تجربة مستخدم فريدة وتجاوب كامل مع الموبايل.
+            </p>
+          </div>
+
+          <div class="glass-nav p-5 rounded-2xl space-y-3 border border-white/5 text-right">
+            <div class="flex items-center gap-3 text-brandRed text-sm font-bold">
+              <i class="fas fa-robot text-base"></i>
+              <span>الأتمتة وبوتات تليجرام</span>
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              تطوير أنظمة وخدمات أتمتة ذكية وسكربتات Python احترافية.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Red Banner Marquee Ticker -->
+    <div class="w-full bg-gradient-to-r from-brandDarkRed via-brandRed to-brandDarkRed py-3.5 shadow-2xl border-y border-red-500/30 -rotate-1 scale-105 my-4">
+      <div class="marquee-container">
+        <div class="marquee-content font-black text-sm tracking-widest text-white uppercase" id="marquee-text-container"></div>
+        <div class="marquee-content font-black text-sm tracking-widest text-white uppercase" id="marquee-text-container-dup" aria-hidden="true"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-6 text-center text-xs text-gray-500 font-medium">
+    © 2026 Mostafa. جميع الحقوق محفوظة.
+  </footer>
+
+  <!-- Contact Modal -->
+  <div id="contact-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-all duration-300">
+    <div class="glass-modal w-full max-w-md rounded-3xl p-6 sm:p-8 space-y-6 relative text-right">
+      
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <h3 class="text-xl font-black text-white flex items-center gap-2">
+          <i class="fas fa-paper-plane text-brandRed"></i>
+          <span>قنوات التواصل المباشر</span>
+        </h3>
+        <button onclick="closeContactModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Social Links List -->
+      <div class="space-y-3" id="social-modal-links"></div>
+    </div>
+  </div>
+
+  <!-- Admin Auth Modal -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-all duration-300">
+    <div class="glass-modal w-full max-w-xs rounded-3xl p-6 space-y-5 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-brandRed/20 border border-brandRed/40 mx-auto flex items-center justify-center text-brandRed text-xl">
+        <i class="fas fa-shield-halved"></i>
+      </div>
+      <h3 class="text-base font-bold text-white">تسجيل دخول الأدمن السري</h3>
+      <input type="password" id="admin-password-input" placeholder="كلمة السر (افتراضي: SASA01001265263)" class="w-full bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-sm text-center text-white focus:outline-none focus:border-brandRed">
+      
+      <div class="flex gap-2">
+        <button onclick="verifyAdminPass()" class="btn-red flex-1 py-2.5 rounded-xl text-xs font-bold text-white">دخول</button>
+        <button onclick="closeAdminAuthModal()" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-gray-400 hover:text-white">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Full Dashboard Modal -->
+  <div id="admin-dashboard-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-all duration-300">
+    <div class="glass-modal w-full max-w-lg rounded-3xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto text-right">
+      
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <h3 class="text-xl font-black text-white flex items-center gap-2">
+          <i class="fas fa-sliders text-brandRed"></i>
+          <span>لوحة تحكم الأدمن الشاملة</span>
+        </h3>
+        <button onclick="closeAdminDashboardModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Stats Box -->
+      <div class="glass-nav p-4 rounded-2xl flex items-center justify-between border border-white/10">
+        <div>
+          <span class="text-xs text-gray-400">إجمالي زيارات الموقع</span>
+          <h2 id="visit-counter" class="text-3xl font-black text-brandRed">0</h2>
+        </div>
+        <button onclick="resetVisits()" class="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold hover:bg-red-500/30">
+          تصفير العداد
+        </button>
+      </div>
+
+      <!-- Admin Form Inputs -->
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">اسمك الظاهري</label>
+          <input type="text" id="edit-name" class="w-full bg-black/50 border border-white/15 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-brandRed">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">التايتل الكبيرة بالخلفية</label>
+          <input type="text" id="edit-bg-text" class="w-full bg-black/50 border border-white/15 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-brandRed">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">العنوان الرئيسي (Tagline)</label>
+          <textarea id="edit-tagline" rows="2" class="w-full bg-black/50 border border-white/15 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-brandRed"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">صورة شخصية جديدة (رفع ملف)</label>
+          <input type="file" id="edit-avatar-file" accept="image/*" class="w-full bg-black/50 border border-white/15 rounded-xl p-2.5 text-xs text-white">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">عناصر الشريط الإخباري المتحرك (افصل بينها بـ •)</label>
+          <input type="text" id="edit-marquee" class="w-full bg-black/50 border border-white/15 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-brandRed">
+        </div>
+
+        <hr class="border-white/10 my-4">
+        <h4 class="text-sm font-bold text-brandRed">روابط التواصل الاجتماعي</h4>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1">رابط واتساب (WhatsApp)</label>
+          <input type="text" id="edit-wa" class="w-full bg-black/50 border border-white/15 rounded-xl p-2.5 text-xs text-white">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1">رابط تليجرام (Telegram)</label>
+          <input type="text" id="edit-tg" class="w-full bg-black/50 border border-white/15 rounded-xl p-2.5 text-xs text-white">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1">رابط فيسبوك (Facebook)</label>
+          <input type="text" id="edit-fb" class="w-full bg-black/50 border border-white/15 rounded-xl p-2.5 text-xs text-white">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1">رابط إنستغرام (Instagram)</label>
+          <input type="text" id="edit-ig" class="w-full bg-black/50 border border-white/15 rounded-xl p-2.5 text-xs text-white">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-400 mb-1">رابط تيك توك (TikTok)</label>
+          <input type="text" id="edit-tk" class="w-full bg-black/50 border border-white/15 rounded-xl p-2.5 text-xs text-white">
+        </div>
+
+        <hr class="border-white/10 my-4">
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">تغيير كلمة سر الأدمن</label>
+          <input type="password" id="edit-new-pass" placeholder="اكتب كلمة سر جديدة لو حابب" class="w-full bg-black/50 border border-white/15 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-brandRed">
+        </div>
+      </div>
+
+      <button onclick="saveAdminData()" class="btn-red w-full py-3.5 rounded-xl font-bold text-sm text-white">
+        حفظ التغييرات وتطبيقها فوراً
+      </button>
+
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    const defaultData = {
+      name: "Mostafa",
+      bgText: "M O S T A F A",
+      tagline: "أبني تجارب ويب واستخدام رقمية متكاملة تجعل فكرتك مميزة.",
+      subtext: "تطوير تطبيقات الويب، أتمتة البوتات، وتصميم الواجهات العصرية بأسلوب فخم وأداء عالي.",
+      marquee: "تطوير الويب • الأتمتة • تصميم الواجهات • بوتات تليجرام • Full-Stack • Python Automation",
+      avatar: "",
+      password: "SASA01001265263",
+      socials: {
+        wa: "https://wa.me/",
+        tg: "https://t.me/",
+        fb: "https://facebook.com/",
+        ig: "https://instagram.com/",
+        tk: "https://tiktok.com/"
+      }
+    };
+
+    let appData = JSON.parse(localStorage.getItem('mostafa_vibe_portfolio_data')) || defaultData;
+
+    function renderApp() {
+      document.getElementById('nav-brand-name').innerText = appData.name;
+      
+      const titleElements = document.querySelectorAll('#bg-hero-title');
+      titleElements.forEach(el => {
+        el.innerText = appData.bgText || "MOSTAFA";
+      });
+
+      document.getElementById('hero-tagline').innerText = appData.tagline;
+      document.getElementById('hero-subtext').innerText = appData.subtext;
+
+      if (appData.avatar) {
+        document.getElementById('person-img').src = appData.avatar;
+      }
+
+      const marqueeHTML = appData.marquee.split('•').map(item => `
+        <span class="flex items-center gap-3">
+          <span>${item.trim()}</span>
+          <span class="text-xs text-white/50">•</span>
+        </span>
+      `).join('');
+
+      document.getElementById('marquee-text-container').innerHTML = marqueeHTML;
+      document.getElementById('marquee-text-container-dup').innerHTML = marqueeHTML;
+
+      document.getElementById('social-modal-links').innerHTML = `
+        <a href="${appData.socials.wa}" target="_blank" class="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-green-500/50 hover:bg-green-500/10 flex items-center justify-between text-white transition-all group">
+          <div class="flex items-center gap-3">
+            <i class="fab fa-whatsapp text-green-400 text-xl"></i>
+            <span class="text-sm font-bold">واتساب (WhatsApp)</span>
+          </div>
+          <i class="fas fa-chevron-left text-xs text-gray-500 group-hover:text-green-400 transition-colors"></i>
+        </a>
+        <a href="${appData.socials.tg}" target="_blank" class="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-500/50 hover:bg-cyan-500/10 flex items-center justify-between text-white transition-all group">
+          <div class="flex items-center gap-3">
+            <i class="fab fa-telegram-plane text-cyan-400 text-xl"></i>
+            <span class="text-sm font-bold">تليجرام (Telegram)</span>
+          </div>
+          <i class="fas fa-chevron-left text-xs text-gray-500 group-hover:text-cyan-400 transition-colors"></i>
+        </a>
+        <a href="${appData.socials.fb}" target="_blank" class="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/10 flex items-center justify-between text-white transition-all group">
+          <div class="flex items-center gap-3">
+            <i class="fab fa-facebook-f text-blue-400 text-xl"></i>
+            <span class="text-sm font-bold">فيسبوك (Facebook)</span>
+          </div>
+          <i class="fas fa-chevron-left text-xs text-gray-500 group-hover:text-blue-400 transition-colors"></i>
+        </a>
+        <a href="${appData.socials.ig}" target="_blank" class="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-500/50 hover:bg-pink-500/10 flex items-center justify-between text-white transition-all group">
+          <div class="flex items-center gap-3">
+            <i class="fab fa-instagram text-pink-400 text-xl"></i>
+            <span class="text-sm font-bold">إنستغرام (Instagram)</span>
+          </div>
+          <i class="fas fa-chevron-left text-xs text-gray-500 group-hover:text-pink-400 transition-colors"></i>
+        </a>
+        <a href="${appData.socials.tk}" target="_blank" class="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-purple-500/50 hover:bg-purple-500/10 flex items-center justify-between text-white transition-all group">
+          <div class="flex items-center gap-3">
+            <i class="fab fa-tiktok text-purple-400 text-xl"></i>
+            <span class="text-sm font-bold">تيك توك (TikTok)</span>
+          </div>
+          <i class="fas fa-chevron-left text-xs text-gray-500 group-hover:text-purple-400 transition-colors"></i>
+        </a>
+      `;
+    }
+
+    renderApp();
+
+    // Visitor Counter Track
+    let visits = parseInt(localStorage.getItem('mostafa_visits_count') || '0') + 1;
+    localStorage.setItem('mostafa_visits_count', visits);
+    document.getElementById('visit-counter').innerText = visits;
+
+    function resetVisits() {
+      localStorage.setItem('mostafa_visits_count', '0');
+      document.getElementById('visit-counter').innerText = '0';
+    }
+
+    // Modal Handlers
+    function openContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.remove('hidden');
+      setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.add('opacity-0');
+      setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    // Hidden Admin Trigger Logic (3 Clicks on Image or Logo)
+    let clickCount = 0;
+    let clickTimer = null;
+
+    function handleSecretTripleClick() {
+      clickCount++;
+      if (clickCount === 1) {
+        clickTimer = setTimeout(() => { clickCount = 0; }, 800);
+      } else if (clickCount === 3) {
+        clearTimeout(clickTimer);
+        clickCount = 0;
+        openAdminAuthModal();
+      }
+    }
+
+    document.getElementById('hidden-admin-trigger-img').addEventListener('click', handleSecretTripleClick);
+    document.getElementById('hidden-admin-trigger-logo').addEventListener('click', (e) => {
+      e.preventDefault();
+      handleSecretTripleClick();
+    });
+
+    function openAdminAuthModal() {
+      const modal = document.getElementById('admin-auth-modal');
+      modal.classList.remove('hidden');
+      setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeAdminAuthModal() {
+      const modal = document.getElementById('admin-auth-modal');
+      modal.classList.add('opacity-0');
+      setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    function verifyAdminPass() {
+      const inputPass = document.getElementById('admin-password-input').value;
+      if (inputPass === appData.password) {
+        closeAdminAuthModal();
+        document.getElementById('admin-password-input').value = '';
+        
+        document.getElementById('edit-name').value = appData.name;
+        document.getElementById('edit-bg-text').value = appData.bgText || "MOSTAFA";
+        document.getElementById('edit-tagline').value = appData.tagline;
+        document.getElementById('edit-marquee').value = appData.marquee;
+        document.getElementById('edit-wa').value = appData.socials.wa;
+        document.getElementById('edit-tg').value = appData.socials.tg;
+        document.getElementById('edit-fb').value = appData.socials.fb;
+        document.getElementById('edit-ig').value = appData.socials.ig;
+        document.getElementById('edit-tk').value = appData.socials.tk;
+
+        openAdminDashboardModal();
+      } else {
+        alert('كلمة السر غير صحيحة!');
+      }
+    }
+
+    function openAdminDashboardModal() {
+      const modal = document.getElementById('admin-dashboard-modal');
+      modal.classList.remove('hidden');
+      setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeAdminDashboardModal() {
+      const modal = document.getElementById('admin-dashboard-modal');
+      modal.classList.add('opacity-0');
+      setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    function saveAdminData() {
+      appData.name = document.getElementById('edit-name').value;
+      appData.bgText = document.getElementById('edit-bg-text').value;
+      appData.tagline = document.getElementById('edit-tagline').value;
+      appData.marquee = document.getElementById('edit-marquee').value;
+      
+      appData.socials.wa = document.getElementById('edit-wa').value;
+      appData.socials.tg = document.getElementById('edit-tg').value;
+      appData.socials.fb = document.getElementById('edit-fb').value;
+      appData.socials.ig = document.getElementById('edit-ig').value;
+      appData.socials.tk = document.getElementById('edit-tk').value;
+
+      const newPass = document.getElementById('edit-new-pass').value;
+      if (newPass.trim() !== "") {
+        appData.password = newPass;
+      }
+
+      const avatarFile = document.getElementById('edit-avatar-file').files[0];
+      if (avatarFile) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          appData.avatar = e.target.result;
+          localStorage.setItem('mostafa_vibe_portfolio_data', JSON.stringify(appData));
+          renderApp();
+          closeAdminDashboardModal();
+          alert('تم حفظ التعديلات بنجاح!');
+        };
+        reader.readAsDataURL(avatarFile);
+      } else {
+        localStorage.setItem('mostafa_vibe_portfolio_data', JSON.stringify(appData));
+        renderApp();
+        closeAdminDashboardModal();
+        alert('تم حفظ التعديلات بنجاح!');
+      }
+    }
+  </script>
+</body>
+</html>
